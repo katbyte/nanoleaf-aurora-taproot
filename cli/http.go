@@ -8,8 +8,8 @@ import (
 
 	"github.com/sirupsen/logrus"
 
-	"github.com/katbyte/go-kt/chttp"
 	"github.com/katbyte/go-kt/clog"
+	"github.com/katbyte/go-kt/httpc"
 )
 
 // NewHTTPClient returns the client taproot reaches controllers with: go-kt's
@@ -18,12 +18,12 @@ import (
 func NewHTTPClient(timeout time.Duration) *http.Client {
 	return &http.Client{
 		Timeout:   timeout,
-		Transport: chttp.NewRetryTransport("aurora", &traceTransport{next: chttp.NewBaseTransport()}, chttp.DefaultMaxRetry),
+		Transport: httpc.NewRetryTransport(httpc.Options{Name: "aurora"}, &traceTransport{next: httpc.NewBaseTransport(httpc.Options{})}),
 	}
 }
 
-// traceTransport is chttp's trace logging for an API that carries its token
-// in the path. chttp's own dumps the request line as it is, which here would
+// traceTransport is httpc's trace logging for an API that carries its token
+// in the path. httpc's own dumps the request line as it is, which here would
 // write the token into the log, and a token is a password that never expires.
 type traceTransport struct {
 	next http.RoundTripper
