@@ -1,3 +1,7 @@
+## Unreleased
+
+- **The licence is now AGPL-3.0.** Anyone who runs a changed copy for others over a network must share their changes.
+
 ## v0.2.0 (2026-10-06)
 
 - Make a scene, or change one, on the page, and keep it in a library
