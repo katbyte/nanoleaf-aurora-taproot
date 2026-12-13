@@ -25,7 +25,7 @@ RUN CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -trimpath -mod=
 # talks plain http to controllers on the local network, so there are no certificates to carry.
 # upgrade first so a release rebuild picks up alpine security fixes the base image tag has not
 # been rebuilt with yet
-FROM alpine:3.24
+FROM alpine:3.25
 RUN apk upgrade --no-cache && apk add --no-cache tzdata
 
 # the volume: the controllers file, which holds the tokens, the backups (/data/backups) and the scene library (/data/scenes)
